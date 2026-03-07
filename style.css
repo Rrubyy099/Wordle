@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;500;600;700&display=swap');
+
+:root {
+  --lavender-blush: #E7DADD;
+  --pale-slate: #B3B5BC;
+  --mauve-shadow: #553A41;
+  --orange: #FF8C00;
+  --yellow-green: #98D831;
+  --bg-dark: #3a2730;
+  --tile-bg: #ffffff;
+  --tile-border: #B3B5BC;
+  --text-dark: #553A41;
+  --correct: #98D831;
+  --present: #FF8C00;
+  --absent: #B3B5BC;
+  --key-default: #EAECf4;
+  --key-text: #4a5068;
+  --absent-dark: #9196aa;
+  --shadow-mauve: rgba(85, 58, 65, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--lavender-blush);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(243, 166, 43, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(152, 216, 49, 0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 30%, rgba(85, 58, 65, 0.06) 0%, transparent 40%);
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: var(--tile-bg);
+  width: 100%;
+  max-width: 380px;
+  padding: 42px 36px;
+  border-radius: 24px;
+  box-shadow: 
+    0 24px 64px var(--shadow-mauve),
+    0 4px 16px rgba(85, 58, 65, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.card h2 {
+  font-family: 'Fredoka', cursive;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--mauve-shadow);
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--mauve-shadow);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2.5px solid var(--tile-border);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 500;
+  background: #fff;
+  color: var(--mauve-shadow);
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(85, 58, 65, 0.08);
+}
+
+.input-group input:focus {
+  border-color: var(--yellow-green);
+  box-shadow: 
+    0 0 0 4px rgba(152, 216, 49, 0.15),
+    0 4px 16px rgba(152, 216, 49, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.input-group input::placeholder {
+  color: var(--pale-slate);
+  font-weight: 400;
+}
+
+button {
+  width: 100%;
+  padding: 16px 28px;
+  background: linear-gradient(135deg, var(--yellow-green), #7bbf20);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 6px 20px rgba(152, 216, 49, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(152, 216, 49, 0.5);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+.register-link {
+  margin-top: 28px;
+  font-size: 0.92rem;
+  color: var(--pale-slate);
+  font-weight: 500;
+}
+
+.register-link a {
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+.register-link a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--orange);
+  transition: width 0.3s ease;
+}
+
+.register-link a:hover::after {
+  width: 100%;
+}
+
+.register-link a:hover {
+  text-decoration: none;
+  color: var(--mauve-shadow);
+}
+
+.error {
+  font-weight: 700;
+  color: var(--orange);
+  font-size: 0.88rem;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  display: block;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 16px;
+  }
+  
+  .card {
+    padding: 36px 28px;
+    margin: 10px;
+  }
+  
+  .card h2 {
+    font-size: 1.9rem;
+    margin-bottom: 26px;
+  }
+  
+  .input-group input {
+    padding: 14px 18px;
+    font-size: 0.95rem;
+  }
+}

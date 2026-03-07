@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MINIWORDLE - Register New Account</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <form class="card" action="register.php" method="POST">
+        <h2>Register New Account</h2>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button type="submit" name="register">Register</button>
+
+        <div class="register-link">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </div>
+
+    </form>
+
+</body>
+</html>
